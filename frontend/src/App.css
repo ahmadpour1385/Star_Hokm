@@ -2748,3 +2748,72 @@ body {
     transition: none;
   }
 }
+
+
+/* ---------- Balanced STAR card pip layout ---------- */
+
+.card-pips {
+  inset: 12px 6px;
+  z-index: 1;
+}
+
+.card-pip {
+  width: 16%;
+  height: auto;
+  display: block;
+  transform: translate(-50%, -50%);
+  line-height: 0;
+}
+
+.card-pip .suit-icon {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.card-pip.flipped {
+  transform: translate(-50%, -50%) rotate(180deg);
+}
+
+/* Ace center medallion */
+.ace-medallion {
+  width: 24px;
+  height: 24px;
+}
+
+.ace-medallion::before {
+  inset: 2.5px;
+}
+
+.ace-star {
+  font-size: 7px;
+}
+
+.ace-medallion .suit-icon {
+  width: 12px;
+  height: 12px;
+}
+
+/* Small cards */
+.card-small .ace-medallion {
+  width: 15px;
+  height: 15px;
+}
+
+.card-small .ace-medallion .suit-icon {
+  width: 7px;
+  height: 7px;
+}
+
+.card-small .ace-star {
+  font-size: 4px;
+}
+
+.card-small .card-pips {
+  inset: 8px 4px;
+}
+
+.card-small .card-pip {
+  width: 15%;
+}
