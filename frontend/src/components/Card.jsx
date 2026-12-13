@@ -125,23 +125,15 @@ const PIP_LAYOUTS = {
 const FLIP_ROWS = new Set([0, 1, 2, 6, 7]);
 
 
-function PipCard({ rank, suit }) {
-  const layout = PIP_LAYOUTS[Number(rank)];
 
+function PipCard({ rank, suit }) {
   return (
-    <div className="card-pips">
-      {layout.map(([x, y], i) => (
-        <span
-          key={i}
-          className={`card-pip ${FLIP_ROWS.has(i) && layout.length > 4 ? "flipped" : ""}`}
-          style={{ left: `${x}%`, top: `${y}%` }}
-        >
-          <SuitIcon suit={suit} />
-        </span>
-      ))}
+    <div className="card-center-suit card-number-suit">
+      <SuitIcon suit={suit} />
     </div>
   );
 }
+
 
 export default function Card({
   cardId,
