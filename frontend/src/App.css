@@ -2457,3 +2457,294 @@ body {
   font-size: 30px;
   filter: drop-shadow(0 0 5px currentColor);
 }
+
+
+/* ---------- STAR Hokm custom playing-card finish ---------- */
+
+.card.card-face {
+  background: linear-gradient(145deg, #F5EFDF 0%, #EEE4D0 58%, #E8DDC7 100%);
+  border: 1px solid #C9B994;
+  border-radius: 7px;
+  color: #171717;
+  box-shadow: 0 2px 5px rgba(0,0,0,.32), 0 1px 1px rgba(255,255,255,.72) inset, 0 -1px 2px rgba(111,88,48,.10) inset;
+  isolation: isolate;
+}
+
+.card.card-face::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 1px solid rgba(164,139,91,.38);
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.card.card-face::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 0;
+  background: repeating-linear-gradient(135deg, rgba(125,103,66,.025) 0 1px, transparent 1px 4px);
+}
+
+.card-face.red {
+  color: #C51F37;
+  text-shadow: none;
+}
+
+.card-face.black {
+  color: #171717;
+  text-shadow: none;
+}
+
+.card-corner {
+  z-index: 2;
+}
+
+.card-corner-top {
+  top: 4px;
+  left: 5px;
+}
+
+.card-corner-bottom {
+  bottom: 4px;
+  right: 5px;
+}
+
+.card-rank {
+  font-size: 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  line-height: .95;
+}
+
+.card-suit {
+  width: 9px;
+  height: 9px;
+  margin-top: 1px;
+}
+
+.card-suit .suit-icon {
+  width: 100%;
+  height: 100%;
+}
+
+.card-center-suit {
+  opacity: 1;
+}
+
+.card-ace-suit {
+  font-size: 1em;
+  filter: none;
+}
+
+.ace-medallion {
+  width: 29px;
+  height: 29px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  position: relative;
+}
+
+.ace-medallion::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: .35;
+}
+
+.ace-star {
+  font-size: 8px;
+  line-height: 1;
+  color: #B18A43;
+}
+
+.ace-medallion .suit-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.card-face-mirror {
+  width: 70%;
+  height: 68%;
+  gap: 2%;
+  z-index: 1;
+}
+
+.card-face-half {
+  width: 82%;
+  height: 43%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-face-half.bottom {
+  transform: rotate(180deg);
+}
+
+.face-portrait {
+  display: block;
+  overflow: visible;
+}
+
+.card-face-suit-mini {
+  display: none;
+}
+
+.card-pips {
+  inset: 13px 5px;
+  z-index: 1;
+}
+
+.card-pip {
+  width: 21%;
+}
+
+/* Small cards */
+
+.card-small.card-face {
+  border-radius: 5px;
+}
+
+.card-small.card-face::before {
+  inset: 1.5px;
+}
+
+.card-small .card-rank {
+  font-size: 6.5px;
+}
+
+.card-small .card-suit {
+  width: 6px;
+  height: 6px;
+}
+
+.card-small .card-center-suit {
+  font-size: 12px;
+}
+
+.card-small .ace-medallion {
+  width: 17px;
+  height: 17px;
+}
+
+.card-small .ace-medallion::before {
+  inset: 2px;
+}
+
+.card-small .ace-star {
+  font-size: 5px;
+}
+
+.card-small .ace-medallion .suit-icon {
+  width: 8px;
+  height: 8px;
+}
+
+.card-small .card-pips {
+  inset: 9px 3px;
+}
+
+.card-small .card-pip {
+  width: 20%;
+}
+
+/* STAR card back */
+
+.card.card-back {
+  background: radial-gradient(ellipse at 50% 42%, #25231F 0%, #151513 58%, #0C0D0E 100%);
+  border: 1px solid #B89552;
+  border-radius: 7px;
+  box-shadow: 0 3px 8px rgba(0,0,0,.48), inset 0 0 0 1px rgba(232,204,145,.13);
+  overflow: hidden;
+}
+
+.card-back-border-ring {
+  inset: 3px;
+  border: 1px solid rgba(214,179,106,.72);
+  border-radius: 4px;
+}
+
+.card-back-pattern {
+  inset: 7px;
+  border: 1px solid rgba(214,179,106,.25);
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 5px, rgba(214,179,106,.09) 5px 6px, transparent 6px 11px),
+    repeating-linear-gradient(-45deg, transparent 0 5px, rgba(214,179,106,.09) 5px 6px, transparent 6px 11px);
+}
+
+.card-back-medallion {
+  width: 25px;
+  height: 31px;
+  border: 1px solid rgba(232,204,145,.82);
+  border-radius: 50% 50% 45% 45%;
+  justify-content: center;
+  gap: 0;
+  background: rgba(8,9,10,.48);
+  box-shadow: 0 0 0 2px rgba(214,179,106,.12), 0 0 10px rgba(214,179,106,.12);
+}
+
+.card-back-star-hollow {
+  font-size: 17px;
+  line-height: 1;
+  color: #E2C27E;
+  filter: none;
+  text-shadow: 0 0 5px rgba(214,179,106,.25);
+}
+
+.card-back-wordmark {
+  font: 700 4px/1 Arial, sans-serif;
+  letter-spacing: 1.2px;
+  color: #E2C27E;
+  margin-top: 1px;
+}
+
+.card-small.card-back {
+  border-radius: 5px;
+}
+
+.card-small .card-back-border-ring {
+  inset: 2px;
+}
+
+.card-small .card-back-pattern {
+  inset: 4px;
+  background-size: 7px 7px;
+}
+
+.card-small .card-back-medallion {
+  width: 15px;
+  height: 19px;
+}
+
+.card-small .card-back-star-hollow {
+  font-size: 10px;
+}
+
+.card-small .card-back-wordmark {
+  font-size: 2.5px;
+  letter-spacing: .7px;
+}
+
+.card-disabled {
+  filter: saturate(.82);
+  opacity: .72;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .my-hand-card {
+    transition: none;
+  }
+}

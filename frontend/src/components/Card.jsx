@@ -1,3 +1,4 @@
+
 export function SuitIcon({ suit, className = "" }) {
   const paths = {
     spades:
@@ -19,8 +20,8 @@ export function SuitIcon({ suit, className = "" }) {
 const SUIT_COLORS = {
   hearts: "red",
   diamonds: "red",
-  clubs: "gold",
-  spades: "gold",
+  clubs: "black",
+  spades: "black",
 };
 
 const FACE_RANKS = ["J", "Q", "K"];
@@ -31,32 +32,42 @@ export function parseCardId(cardId) {
 }
 
 function FaceIcon({ rank }) {
-  if (rank === "K") {
-    return (
-      <svg viewBox="0 0 24 16" width="100%" height="100%" fill="currentColor">
-        <path d="M2 13 L3.5 5 L7 9 L12 3 L17 9 L20.5 5 L22 13 Z" opacity="0.95" />
-        <rect x="2" y="13" width="20" height="1.6" rx="0.5" />
-        <circle cx="12" cy="2.2" r="1.1" />
-        <circle cx="4" cy="4.6" r="0.8" />
-        <circle cx="20" cy="4.6" r="0.8" />
-      </svg>
-    );
-  }
-  if (rank === "Q") {
-    return (
-      <svg viewBox="0 0 24 16" width="100%" height="100%" fill="none" stroke="currentColor" strokeWidth="1.1">
-        <path d="M12 2c3 2.4 5 5.4 5 8.4 0 2-1.6 4-5 5.2-3.4-1.2-5-3.2-5-5.2 0-3 2-6 5-8.4z" fill="currentColor" opacity="0.85" stroke="none" />
-        <path d="M4 5.5c2-1.4 5-2 8-2s6 0.6 8 2" />
-        <circle cx="12" cy="9" r="1.4" fill="none" />
-      </svg>
-    );
-  }
+  const isKing = rank === "K";
+  const isQueen = rank === "Q";
+
   return (
-    <svg viewBox="0 0 24 16" width="100%" height="100%" fill="currentColor">
-      <path d="M12 1l2 3-2 2.4-2-2.4z" opacity="0.95" />
-      <rect x="11.3" y="6" width="1.4" height="7" opacity="0.95" />
-      <path d="M7 13h10l-1.6 2H8.6z" opacity="0.95" />
-      <circle cx="12" cy="4" r="0.5" fill="#0D0D0D" />
+    <svg
+      className={`face-portrait face-portrait-${rank.toLowerCase()}`}
+      viewBox="0 0 64 82"
+      width="100%"
+      height="100%"
+      aria-hidden="true"
+    >
+      <rect x="3" y="3" width="58" height="76" rx="7" fill="none" stroke="currentColor" strokeWidth="1.2" opacity=".55" />
+      <rect x="7" y="7" width="50" height="68" rx="5" fill="none" stroke="currentColor" strokeWidth=".65" opacity=".35" />
+      <path d="M13 68 Q17 53 32 52 Q47 53 51 68 L51 72 L13 72Z" fill="currentColor" opacity=".18" />
+      <path d="M18 67 Q20 56 32 56 Q44 56 46 67" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M25 47 L25 55 Q32 60 39 55 L39 47" fill="#D9C9AA" stroke="currentColor" strokeWidth="1" />
+      <ellipse cx="32" cy="34" rx="13" ry="16" fill="#E7D7BD" stroke="currentColor" strokeWidth="1.25" />
+      <path
+        d={isKing
+          ? "M19 30 Q18 13 32 16 Q46 13 45 30 Q40 23 32 24 Q24 23 19 30Z"
+          : isQueen
+          ? "M19 29 Q19 15 32 17 Q45 15 45 29 Q40 23 32 24 Q24 23 19 29Z"
+          : "M19 30 Q17 15 31 16 Q44 14 46 29 Q40 24 33 23 Q25 23 19 30Z"}
+        fill="currentColor"
+      />
+      {isKing ? (
+        <path d="M20 17 L23 8 L29 14 L32 6 L36 14 L42 8 L44 18Z" fill="#C5A15B" stroke="currentColor" strokeWidth="1.2" />
+      ) : isQueen ? (
+        <path d="M20 19 L23 9 L29 15 L32 7 L36 15 L42 9 L44 19Z" fill="#C5A15B" stroke="currentColor" strokeWidth="1.2" />
+      ) : (
+        <path d="M20 20 Q12 11 19 7 Q24 14 31 12 Q40 9 44 17 Q35 15 29 20Z" fill="#C5A15B" stroke="currentColor" strokeWidth="1.1" />
+      )}
+      <path d="M26 35h3 M35 35h3" stroke="#29251F" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M29 43 Q32 45 35 43" fill="none" stroke="#8A5D4A" strokeWidth="1" strokeLinecap="round" />
+      <path d="M13 12h5 M46 12h5 M13 70h5 M46 70h5" stroke="#C5A15B" strokeWidth="1" />
+      <circle cx="32" cy="63" r="3" fill="#C5A15B" />
     </svg>
   );
 }
@@ -77,6 +88,7 @@ const FLIP_ROWS = new Set([0, 1, 2, 6, 7]);
 
 function PipCard({ rank, suit }) {
   const layout = PIP_LAYOUTS[Number(rank)];
+
   return (
     <div className="card-pips">
       {layout.map(([x, y], i) => (
@@ -92,7 +104,13 @@ function PipCard({ rank, suit }) {
   );
 }
 
-export default function Card({ cardId, faceDown = false, disabled = false, onClick, small = false }) {
+export default function Card({
+  cardId,
+  faceDown = false,
+  disabled = false,
+  onClick,
+  small = false,
+}) {
   if (faceDown) {
     return (
       <div className={`card card-back ${small ? "card-small" : ""}`}>
@@ -103,8 +121,8 @@ export default function Card({ cardId, faceDown = false, disabled = false, onCli
         <div className="card-back-corner bl" />
         <div className="card-back-corner br" />
         <div className="card-back-medallion">
-          <span className="card-back-star-hollow">☆</span>
-          <span className="card-back-star-hollow">☆</span>
+          <span className="card-back-star-hollow">✦</span>
+          <span className="card-back-wordmark">STAR</span>
         </div>
       </div>
     );
@@ -121,7 +139,9 @@ export default function Card({ cardId, faceDown = false, disabled = false, onCli
     >
       <div className="card-corner card-corner-top">
         <span className="card-rank">{rank}</span>
-        <span className="card-suit"><SuitIcon suit={suit} /></span>
+        <span className="card-suit">
+          <SuitIcon suit={suit} />
+        </span>
       </div>
 
       {isFace ? (
@@ -129,13 +149,20 @@ export default function Card({ cardId, faceDown = false, disabled = false, onCli
           <div className="card-face-half top">
             <FaceIcon rank={rank} />
           </div>
-          <span className="card-face-suit-mini"><SuitIcon suit={suit} /></span>
+          <span className="card-face-suit-mini">
+            <SuitIcon suit={suit} />
+          </span>
           <div className="card-face-half bottom">
             <FaceIcon rank={rank} />
           </div>
         </div>
       ) : rank === "A" ? (
-        <div className="card-center-suit card-ace-suit"><SuitIcon suit={suit} /></div>
+        <div className="card-center-suit card-ace-suit">
+          <span className="ace-medallion">
+            <span className="ace-star">✦</span>
+            <SuitIcon suit={suit} />
+          </span>
+        </div>
       ) : (
         <PipCard rank={rank} suit={suit} />
       )}
@@ -143,7 +170,9 @@ export default function Card({ cardId, faceDown = false, disabled = false, onCli
       {!isFace && (
         <div className="card-corner card-corner-bottom">
           <span className="card-rank">{rank}</span>
-          <span className="card-suit"><SuitIcon suit={suit} /></span>
+          <span className="card-suit">
+            <SuitIcon suit={suit} />
+          </span>
         </div>
       )}
     </div>
@@ -157,20 +186,25 @@ const BLACK_SUITS = ["spades", "clubs"];
 
 function buildSuitOrder(hokmSuit) {
   if (!hokmSuit) return DEFAULT_SUIT_ORDER;
+
   const hokmIsRed = RED_SUITS.includes(hokmSuit);
   const sameColor = hokmIsRed ? RED_SUITS : BLACK_SUITS;
   const oppColor = hokmIsRed ? BLACK_SUITS : RED_SUITS;
   const sameColorOther = sameColor.find((s) => s !== hokmSuit);
+
   return [hokmSuit, oppColor[0], sameColorOther, oppColor[1]];
 }
 
 export function sortHand(cardIds, hokmSuit = null) {
   const suitOrder = buildSuitOrder(hokmSuit);
+
   return [...cardIds].sort((a, b) => {
     const pa = parseCardId(a);
     const pb = parseCardId(b);
+
     const suitDiff = suitOrder.indexOf(pa.suit) - suitOrder.indexOf(pb.suit);
     if (suitDiff !== 0) return suitDiff;
+
     return RANK_ORDER.indexOf(pb.rank) - RANK_ORDER.indexOf(pa.rank);
   });
 }
